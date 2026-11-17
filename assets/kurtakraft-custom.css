@@ -1,0 +1,15 @@
+/* KurtaKraft Editorial Header Menu */
+header-component nav a,
+.header__menu-item {
+  font-family: var(--font-heading-family);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding-inline: 14px;
+  transition: color 0.2s ease;
+}
+
+header-component nav a:hover,
+.header__menu-item:hover {
+  color: #C59B43; /* Antique Gold hover accent */
+}
