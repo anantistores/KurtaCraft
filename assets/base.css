@@ -1875,3 +1875,35 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     margin-top: calc(var(--header-height) * var(--transparent-header-offset-boolean) * -1);
   }
 }
+/* 1. Tighten top-level header menu spacing so all items fit without "More" */
+.header-menu__list,
+.menu-list__list {
+  gap: 1.4rem !important;
+  flex-wrap: nowrap !important;
+}
+
+.header-menu__link,
+.menu-list__link {
+  font-size: 0.875rem !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+  padding-inline: 0.25rem !important;
+}
+
+/* 2. Give header navigation full available middle width */
+.header__columns {
+  grid-template-columns: auto 1fr auto !important;
+}
+
+/* 3. Keep mega-menu dropdown items on a single line */
+.mega-menu__list,
+.mega-menu__grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
+  column-gap: 2.5rem !important;
+}
+
+.mega-menu__link,
+.mega-menu__column a {
+  white-space: nowrap !important;
+  line-height: 1.6 !important;
+}

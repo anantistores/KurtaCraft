@@ -13,3 +13,461 @@ header-component nav a:hover,
 .header__menu-item:hover {
   color: #C59B43; /* Antique Gold hover accent */
 }
+@media screen and (min-width: 990px) {
+  .mega-menu__grid,
+  .mega-menu__list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, max-content)) !important;
+    column-gap: 3rem !important;
+    justify-content: start !important;
+  }
+
+  .mega-menu__link,
+  .mega-menu__column-heading {
+    white-space: nowrap !important;
+  }
+}
+/* ==========================================================================
+   KurtaKraft Fluid Page Container & Ultra-Wide / Zoom Scaling
+   ========================================================================== */
+:root {
+  --page-width: 1600px !important;
+}
+
+/* Prevent sections from collapsing into a narrow center strip on wide/zoomed screens */
+.page-width,
+.section-content-wrapper,
+.header__columns {
+  max-width: min(94vw, 1800px) !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+}
+
+/* Keep Hero inner overlay aligned with the rest of the page grid */
+/* .hero__content-wrapper,
+.banner__box {
+  max-width: min(94vw, 1800px) !important;
+} */
+/* ==========================================================================
+   KurtaKraft — Horizon/Atelier Layout & Wide-Screen Alignment
+   ========================================================================== */
+
+   /* 1. Override Horizon's actual page-width tokens (remove the 1800px cap if you want full fluid scaling) */
+:root,
+body {
+  --page-width: 94vw !important;
+  --normal-page-width: 94vw !important;
+  --narrow-page-width: 94vw !important;
+  --wide-page-width: 96vw !important;
+}
+/* 2. Expand Horizon's section grid center column & header bar to match */
+.section,
+.header__row,
+.header-section .section {
+  --page-width: 94vw !important;
+}
+
+
+/* 3. Keep the Hero image constrained to the same width as the Header & Sections
+      (Optional: remove this block if you prefer the Hero image to bleed 100% edge-to-edge) */
+.hero__container,
+.section--hero {
+  max-width: 94vw !important;
+  margin-inline: auto !important;
+}
+
+/* Align Header inner container edges with the Hero & Collection grid */
+header.header,
+.header__columns,
+.header__row > * {
+  max-width: 94vw !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+}
+/* ==========================================================================
+   Product Card Badges ("Sold out" / "Sale") Contrast Fix
+   ========================================================================== */
+.product-badges__badge,
+.product-badges__badge *,
+.badge,
+.card__badge .badge {
+  background-color: #4A151B !important;
+  color: #FAF7F2 !important;
+  border-color: #4A151B !important;
+}
+/* ==========================================================================
+   Collection Cards — Move Titles Below the Image (Clean Editorial Layout)
+   ========================================================================== */
+
+/* 1. Reset card to normal block flow so title appears below image */
+.collection-list .card,
+.collection-list .collection-card,
+.collection-list__item .card {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+/* 2. Image container stays 3:4 portrait */
+.collection-list .card__media,
+.collection-list .collection-card__image-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 3 / 4 !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+}
+
+/* 3. Extract title badge from floating overlay and place below the image */
+.collection-list .card__content,
+.collection-list .card__information,
+.collection-list .collection-card__title-wrapper {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  transform: none !important;
+  padding: 12px 4px 4px 4px !important;
+  text-align: center !important; /* Centered or left-aligned to your preference */
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* ==================================================
+   KURTAKRAFT - SHOPIFY HORIZON FOOTER (consolidated)
+   Replace ALL existing footer custom CSS with this file.
+   ================================================== */
+
+/* 1. BACKGROUND ------------------------------------------------ */
+.shopify-section-group-footer-group,
+.shopify-section-group-footer-group footer {
+  background-color: #49171C !important;
+  color: #FAF7F2 !important;
+}
+.shopify-section-group-footer-group {
+  overflow-x: clip !important; /* prevents sideways scroll */
+}
+
+/* 2. COLUMN LAYOUT --------------------------------------------- */
+.shopify-section-group-footer-group .footer-content {
+  --footer-gap: 40px !important;
+  align-items: start !important;
+}
+.shopify-section-group-footer-group .footer-content > * {
+  align-self: start !important;
+  margin-top: 0 !important;
+}
+/* Pulls the About text up under its heading (removes the big gap) */
+.shopify-section-group-footer-group .footer-content .group-block-content {
+  justify-content: flex-start !important;
+  gap: 16px !important;
+}
+.shopify-section-group-footer-group .footer-content accordion-custom,
+.shopify-section-group-footer-group .footer-content .menu__details {
+  display: block !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* 3. HEADINGS --------------------------------------------------- */
+.shopify-section-group-footer-group .footer-content h4,
+.shopify-section-group-footer-group .footer-content h6,
+.shopify-section-group-footer-group .footer-content .menu__heading,
+.shopify-section-group-footer-group .footer-content .menu__heading span {
+  font-size: 20px !important;   /* same size for all four column headings */
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #FAF7F2 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.shopify-section-group-footer-group .footer-content h4,
+.shopify-section-group-footer-group .footer-content h6,
+.shopify-section-group-footer-group .footer-content .menu__heading {
+  margin-bottom: 20px !important;
+}
+
+/* 4. BODY TEXT (About + newsletter description) ----------------- */
+.shopify-section-group-footer-group .footer-content h5 {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: rgba(250,247,242,0.92) !important;
+  max-width: 34ch;
+}
+
+/* 5. LINKS ------------------------------------------------------ */
+.shopify-section-group-footer-group .footer-content .details-content a,
+.shopify-section-group-footer-group .footer-content .menu__item a {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  color: rgba(250,247,242,0.92) !important;
+  transition: color .2s ease;
+}
+.shopify-section-group-footer-group .footer-content .menu__item {
+  margin-bottom: 12px !important;
+}
+.shopify-section-group-footer-group .footer-content .details-content a:hover,
+.shopify-section-group-footer-group .footer-content .menu__item a:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* 6. NEWSLETTER ------------------------------------------------- */
+.shopify-section-group-footer-group .email-signup__input-group {
+  --color-input-background: 56 14 19 !important;
+  --color-input-text: 250 247 242 !important;
+  --color-input-text-rgb: 250 247 242 !important;
+}
+.shopify-section-group-footer-group .email-signup__input {
+  background-color: #380E13 !important;
+  color: #FAF7F2 !important;
+  border: 1px solid rgba(250,247,242,0.5) !important;
+  border-radius: 100px !important;
+  min-height: 54px !important;
+  padding-left: 24px !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+.shopify-section-group-footer-group .email-signup__input::placeholder {
+  color: rgba(250,247,242,0.65) !important;
+  opacity: 1 !important;
+}
+/* Button now matches the input: same height, same pill shape, no double ring */
+.shopify-section-group-footer-group .email-signup__button {
+  background-color: #FAF7F2 !important;
+  color: #49171C !important;
+  border: 0 !important;
+  border-radius: 100px !important;
+  min-height: 54px !important;
+  padding-inline: 28px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.shopify-section-group-footer-group .email-signup__button:focus-visible,
+.shopify-section-group-footer-group .email-signup__input:focus-visible {
+  outline: 2px solid #E8C9A0 !important;
+  outline-offset: 2px !important;
+}
+
+/* 7. BOTTOM BAR ------------------------------------------------- */
+/* End-to-end divider. The element's own 1px top border is kept, and
+   border-image + outset stretches it past the padding to both screen edges.
+   Text stays aligned with the columns.
+   Target confirmed from your Inspect: <div class="utilities ..." data-testid="footer-utilities"> */
+[data-testid="footer-utilities"],
+.shopify-section-group-footer-group .utilities {
+  border-top: 1px solid rgba(250,247,242,0.25) !important;
+  border-image: linear-gradient(rgba(250,247,242,0.25), rgba(250,247,242,0.25)) 1 / 1px 0 0 0 / 0 100vw 0 100vw !important;
+  padding-top: 24px !important;
+  /* Centre both items (copyright + Terms and Policies) under the line */
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0 !important;
+  text-align: center !important;
+  font-size: 13px !important;
+  color: rgba(250,247,242,0.75) !important;
+}
+.shopify-section-group-footer-group .footer-utilities a,
+.shopify-section-group-footer-group .footer-bottom a {
+  color: rgba(250,247,242,0.75) !important;
+}
+
+/* 8. COPYRIGHT + "POWERED BY SHOPIFY" ---------------------------- */
+.shopify-section-group-footer-group .copyright,
+.shopify-section-group-footer-group .copyright__content {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  padding-left: 0 !important;
+}
+/* Hides only Shopify's own promo link, not every link containing "shopify" */
+.shopify-section-group-footer-group a[href*="utm_campaign=poweredby"],
+.shopify-section-group-footer-group a[href*="shopify.com/?"],
+.shopify-section-group-footer-group a[href^="https://www.shopify.com"],
+.shopify-section-group-footer-group .powered-by-shopify {
+  display: none !important;
+}
+
+/* Removes the leftover ", " after "KurtaKraft" once Powered by Shopify is hidden.
+   The comma is plain text between the two links, so CSS can't delete it; this
+   covers it with the footer colour instead. The year stays automatic.
+   If you ever change the footer background colour, change it here too. */
+.footer-utilities__text a:first-of-type {
+  position: relative;
+}
+.footer-utilities__text a:first-of-type::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  width: 0.4em; /* just wide enough for the comma, so it can never touch the next item */
+  background: #49171C;
+  pointer-events: none;
+}
+
+/* 9. MOBILE ------------------------------------------------------ */
+@media screen and (max-width: 749px) {
+  .shopify-section-group-footer-group .footer-content {
+    --footer-gap: 24px !important;
+  }
+  .shopify-section-group-footer-group .footer-content h5 {
+    max-width: none;
+  }
+}
+
+/* 10. SIDE MARGIN -------------------------------------------------
+   The theme's own page margin is back after the reset (~96px), so the extra
+   padding I added earlier stacked on top and pushed the columns to x≈204.
+   Removed: the columns now start at the theme's normal left margin. */
+.shopify-section-group-footer-group .footer-content {
+  padding-inline: 0 !important;
+}
+
+/* Bottom bar items: natural width, no stretching, no empty third slot
+   (an empty slot would push the centred pair off-centre). */
+[data-testid="footer-utilities"] > * {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+[data-testid="footer-utilities"] > :empty {
+  display: none !important;
+}
+
+/* "|" separator between "© 2026 KurtaKraft" and "Terms and Policies" */
+/* One single "|", attached after the copyright text only (the earlier version
+   matched every sibling pair, which is why several bars appeared). */
+.footer-utilities__text::after {
+  content: "|";
+  margin: 0 18px;
+  color: rgba(250,247,242,0.45);
+}
+
+/* Phones: stay side by side with a tighter separator; wrap only if the screen
+   is too narrow for both. (The old rule hid the separator, which left no gap
+   and let the comma-cover below clip the "T" of "Terms".) */
+@media screen and (max-width: 749px) {
+  [data-testid="footer-utilities"] {
+    flex-wrap: wrap !important;
+    row-gap: 6px !important;
+  }
+  .footer-utilities__text::after {
+    margin: 0 10px;
+  }
+}
+
+/* 11. MOBILE: "Customer Care" open like "Shop" (no + / accordion) ----
+   Fallback only. The more reliable fix is in the theme editor (see my message). */
+@media screen and (max-width: 749px) {
+  .shopify-section-group-footer-group .footer-content accordion-custom details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+  }
+  .shopify-section-group-footer-group .footer-content accordion-custom .details-content {
+    display: block !important;
+    height: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .shopify-section-group-footer-group .footer-content accordion-custom summary {
+    pointer-events: none !important;
+    cursor: default !important;
+    list-style: none !important;
+  }
+  .shopify-section-group-footer-group .footer-content accordion-custom summary svg,
+  .shopify-section-group-footer-group .footer-content accordion-custom summary [class*="icon"] {
+    display: none !important;
+  }
+}
+
+/* 12. ABOUT COLUMN SPACING
+   With the heading and text now stacked in one column, the theme's natural
+   spacing already matches the other columns, so no pull-up is needed.
+   (The old -38px rule is what made the text hug the heading.) */
+.shopify-section-group-footer-group .footer-content > :first-child h5 {
+  margin-top: 0 !important;
+}
+
+/* 13. BOTTOM BAR TEXT COLOUR + EMPTY SEPARATOR
+   The copyright went gold with the theme's default colour scheme; this keeps
+   it the same soft cream as the rest of the footer, and hides the "|" when
+   there is nothing after it (e.g. the Terms and Policies block is missing). */
+.footer-utilities__text,
+.footer-utilities__text a {
+  color: rgba(250,247,242,0.75) !important;
+}
+[data-testid="footer-utilities"]:not(:has(> :not(.footer-utilities__text):not(:empty))) .footer-utilities__text::after {
+  display: none;
+}
+
+/* "Terms and Policies" should match the copyright: same size, weight and colour */
+[data-testid="footer-utilities"] a,
+[data-testid="footer-utilities"] button,
+[data-testid="footer-utilities"] summary {
+  color: rgba(250,247,242,0.75) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+[data-testid="footer-utilities"] a:hover,
+[data-testid="footer-utilities"] button:hover,
+[data-testid="footer-utilities"] summary:hover {
+  color: #FFFFFF !important;
+}
+
+/* 14. SOCIAL MEDIA ICONS VISIBILITY FIX -------------------------- */
+.shopify-section-group-footer-group .list-social {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  padding: 0 !important;
+  margin-top: 20px !important;
+  list-style: none !important;
+}
+
+.shopify-section-group-footer-group .list-social__item {
+  display: flex !important;
+}
+
+.shopify-section-group-footer-group .list-social__link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  color: #FAF7F2 !important; 
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Force the SVG icons to a visible 24x24px size */
+.shopify-section-group-footer-group .list-social__link svg,
+.shopify-section-group-footer-group .list-social__link .icon {
+  width: 24px !important;
+  height: 24px !important;
+  fill: currentColor !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+.shopify-section-group-footer-group .list-social__link:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
